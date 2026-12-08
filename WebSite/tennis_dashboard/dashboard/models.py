@@ -43,10 +43,6 @@ class RecentTournamentManager(models.Manager):
         return filtered_tournaments
 
     def future_tournaments(self):
-        today = timezone.now().date()
-        current_year = today.year
-        next_month = today.replace(day=1, month=today.month + 1)
-
         tournaments = self.all()
         filtered_tournaments = []
 
