@@ -1,9 +1,9 @@
 data_preprocessing/atp_tennis.csv
 data_preprocessing/post_atp_tennis.csv
-Regresie_logistica_24_03_2024/*/*.csv
+models/logistic_regression/*/*.csv
 experiments/*/*.csv
-GNN/*/*.csv
-NeuralNetwork/*/*.csv
+models/gnn/*/*.csv
+models/neural_networks/*/*.csv
 __pycache__/
 *.pyc
 .idea

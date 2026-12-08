@@ -7,7 +7,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.action_chains import ActionChains
 from bs4 import BeautifulSoup
-from GNN import database as gnn
+from models.gnn import database as gnn
 
 service = Service()
 options = webdriver.ChromeOptions()

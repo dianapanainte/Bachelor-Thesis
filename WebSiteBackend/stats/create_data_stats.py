@@ -2,7 +2,7 @@ import csv
 import json
 from datetime import datetime, timedelta
 import random
-from GNN import database
+from models.gnn import database
 
 csv.field_size_limit(100000000)
 

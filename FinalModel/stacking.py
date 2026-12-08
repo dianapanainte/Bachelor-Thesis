@@ -1,10 +1,10 @@
-import NeuralNetwork.annWithValidation as annWithValidation
-import NeuralNetwork.annWithTournament as annWithTournament
-import Regresie_logistica_24_03_2024.LogisticRegression_3_0 as LogisticRegression
+import models.neural_networks.annWithValidation as annWithValidation
+import models.neural_networks.annWithTournament as annWithTournament
+import models.logistic_regression.LogisticRegression_3_0 as LogisticRegression
 from sklearn.linear_model import LinearRegression
 import numpy as np
 from sklearn.metrics import classification_report, accuracy_score, confusion_matrix
-from NeuralNetwork import features
+from models.neural_networks import features
 import matplotlib.pyplot as plt
 from tensorflow.keras import Sequential
 from tensorflow.keras.layers import Dense
