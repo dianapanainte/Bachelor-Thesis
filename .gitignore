@@ -4,8 +4,11 @@ Regresie_logistica_24_03_2024/*/*.csv
 OtherTries/*/*.csv
 GNN/*/*.csv
 NeuralNetwork/*/*.csv
-*/__pycache__
+__pycache__/
+*.pyc
 .idea
 /OtherTries/all_matches_final.csv
 /OtherTries/X_test.csv
 /OtherTries/y_test.csv
+.venv
+.vscode
