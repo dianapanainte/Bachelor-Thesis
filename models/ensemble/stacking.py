@@ -1,3 +1,4 @@
+from pathlib import Path
 import models.neural_networks.annWithValidation as annWithValidation
 import models.neural_networks.annWithTournament as annWithTournament
 import models.logistic_regression.LogisticRegression_3_0 as LogisticRegression
@@ -11,9 +12,11 @@ from tensorflow.keras.layers import Dense
 from tensorflow.keras.optimizers import SGD
 import joblib
 
+BASE_DIR = Path(__file__).resolve().parent
+
 LR, scaler, X_test_lr, X_new_lr = LogisticRegression.logistic_regression()
-joblib.dump(LR, 'models/LR_model.joblib')
-joblib.dump(scaler, 'F:/GithubCloning/Licenta/FinalModel/scalers/LR_scaler.joblib')
+joblib.dump(LR, BASE_DIR / 'saved_models' / 'LR_model.joblib')
+joblib.dump(scaler, BASE_DIR / 'scalers' / 'LR_scaler.joblib')
 
 ann_val_pred = annWithValidation.model_ann_validation.predict(annWithValidation.X_test)
 ann_tour_pred = annWithTournament.model_ann_tournament.predict(annWithTournament.X_test)
@@ -28,7 +31,7 @@ meta_model = Sequential([
 meta_model.compile(optimizer=SGD(), loss='binary_crossentropy', metrics=['accuracy'])
 history = meta_model.fit(X_val_meta, y_val_meta, epochs=50, verbose=1)
 
-meta_model.save('models/meta_model.h5')
+meta_model.save(BASE_DIR / 'saved_models' / 'meta_model.h5')
 
 plt.plot(history.history['accuracy'], label='Train Accuracy')
 plt.xlabel('Epochs')

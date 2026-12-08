@@ -7,7 +7,7 @@ import pandas as pd
 BASE_DIR = Path(__file__).resolve().parent
 ENCODERS_DIR = BASE_DIR / "encoders"
 SCALERS_DIR = BASE_DIR / "scalers"
-MODELS_DIR = BASE_DIR / "models"
+MODELS_DIR = BASE_DIR / "saved_models"
 
 
 # -----------------PREPARING THE DATA FOR THE FIRST NEURAL NETWORK-----------------
