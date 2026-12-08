@@ -1,7 +1,7 @@
 import sys
 import os
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..')))
-from FinalModel.predictMatch import predict_match as model
+from models.ensemble.predictMatch import predict_match as model
 from datetime import datetime
 
 

@@ -6,7 +6,7 @@ from tensorflow.keras import Sequential
 from tensorflow.keras.layers import Dense, Dropout
 from tensorflow.keras.optimizers import Adam
 from keras import callbacks
-from NeuralNetwork import features
+from models.neural_networks import features
 import matplotlib.pyplot as plt
 import joblib
 

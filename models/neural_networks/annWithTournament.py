@@ -12,7 +12,7 @@ from tensorflow.keras.layers import Dense, Dropout
 from tensorflow.keras.optimizers import Adam
 from keras import callbacks
 
-from NeuralNetwork import featuresWithTournament
+from models.neural_networks import featuresWithTournament
 import matplotlib.pyplot as plt
 import joblib
 
