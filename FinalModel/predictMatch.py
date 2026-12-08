@@ -1,14 +1,19 @@
+from pathlib import Path
 import pickle
 import keras
 import joblib
 import pandas as pd
 
+BASE_DIR = Path(__file__).resolve().parent
+ENCODERS_DIR = BASE_DIR / "encoders"
+SCALERS_DIR = BASE_DIR / "scalers"
+MODELS_DIR = BASE_DIR / "models"
+
 
 # -----------------PREPARING THE DATA FOR THE FIRST NEURAL NETWORK-----------------
 def prepare_data_for_model1(data):
-    ann_encoder_hand = joblib.load('F:/GithubCloning/Licenta/FinalModel/encoders/ann_encoder_hand.joblib')
-    ann_encoder_opponent_hand = joblib.load(
-        'F:/GithubCloning/Licenta/FinalModel/encoders/ann_encoder_opponent_hand.joblib')
+    ann_encoder_hand = joblib.load(ENCODERS_DIR / 'ann_encoder_hand.joblib')
+    ann_encoder_opponent_hand = joblib.load(ENCODERS_DIR / 'ann_encoder_opponent_hand.joblib')
 
     all_possible_columns = ann_encoder_hand.get_feature_names_out(['Hand'])
     all_possible_columns = [col for col in all_possible_columns if col != 'Hand_U']
@@ -33,26 +38,25 @@ def prepare_data_for_model1(data):
     data = pd.concat([data, data_encoded_df], axis=1)
 
     # scale data for this model
-    scaler = joblib.load('F:/GithubCloning/Licenta/FinalModel/scalers/ann_scaler.joblib')
+    scaler = joblib.load(SCALERS_DIR / 'ann_scaler.joblib')
     data = scaler.fit_transform(data)
     return data
 
 # -----------------PREPARING THE DATA FOR THE SECOND NEURAL NETWORK-----------------
 def prepare_data_for_model2(data):
     # ann_tournament_encoder_player = joblib.load(
-    #     'F:/GithubCloning/Licenta/FinalModel/encoders/ann_tournament_encoder_player.joblib')
+    #     ENCODERS_DIR / 'ann_tournament_encoder_player.joblib')
     # ann_tournament_encoder_opponent = joblib.load(
-    #     'F:/GithubCloning/Licenta/FinalModel/encoders/ann_tournament_encoder_opponent.joblib')
-    ann_tournament_encoder_hand = joblib.load(
-        'F:/GithubCloning/Licenta/FinalModel/encoders/ann_tournament_encoder_hand.joblib')
+    #     ENCODERS_DIR / 'ann_tournament_encoder_opponent.joblib')
+    ann_tournament_encoder_hand = joblib.load(ENCODERS_DIR / 'ann_tournament_encoder_hand.joblib')
     ann_tournament_encoder_opponent_hand = joblib.load(
-        'F:/GithubCloning/Licenta/FinalModel/encoders/ann_tournament_encoder_opponent_hand.joblib')
+        ENCODERS_DIR / 'ann_tournament_encoder_opponent_hand.joblib')
     ann_tournament_encoder_tournament = joblib.load(
-        'F:/GithubCloning/Licenta/FinalModel/encoders/ann_tournament_encoder_tournament.joblib')
+        ENCODERS_DIR / 'ann_tournament_encoder_tournament.joblib')
     ann_tournament_encoder_surface = joblib.load(
-        'F:/GithubCloning/Licenta/FinalModel/encoders/ann_tournament_encoder_surface.joblib')
+        ENCODERS_DIR / 'ann_tournament_encoder_surface.joblib')
     ann_tournament_encoder_round = joblib.load(
-        'F:/GithubCloning/Licenta/FinalModel/encoders/ann_tournament_encoder_round.joblib')
+        ENCODERS_DIR / 'ann_tournament_encoder_round.joblib')
 
     # all_possible_columns = ann_tournament_encoder_player.get_feature_names_out(['Player'])
     # data_encoded = ann_tournament_encoder_player.fit_transform(data[['Player']])
@@ -127,15 +131,14 @@ def prepare_data_for_model2(data):
             data_encoded_df[col] = 0
     data = pd.concat([data, data_encoded_df], axis=1)
 
-    scaler = joblib.load('F:/GithubCloning/Licenta/FinalModel/scalers/ann_2_scaler.joblib')
+    scaler = joblib.load(SCALERS_DIR / 'ann_2_scaler.joblib')
     data = scaler.fit_transform(data)
     return data
 
 
 def prepare_data_for_lr(data):
-    lr_encoder_hand = joblib.load('F:/GithubCloning/Licenta/FinalModel/encoders/lr_encoder_hand.joblib')
-    lr_encoder_opponent_hand = joblib.load(
-        'F:/GithubCloning/Licenta/FinalModel/encoders/lr_encoder_opponent_hand.joblib')
+    lr_encoder_hand = joblib.load(ENCODERS_DIR / 'lr_encoder_hand.joblib')
+    lr_encoder_opponent_hand = joblib.load(ENCODERS_DIR / 'lr_encoder_opponent_hand.joblib')
 
     data_encoded = lr_encoder_hand.fit_transform(data[['Hand']])
     data_encoded_df = pd.DataFrame(data_encoded.toarray(),
@@ -149,18 +152,18 @@ def prepare_data_for_lr(data):
     data.drop('Opponent_Hand', axis=1, inplace=True)
     data = pd.concat([data, data_encoded_df], axis=1)
 
-    scaler = joblib.load('F:/GithubCloning/Licenta/FinalModel/scalers/LR_scaler.joblib')
+    scaler = joblib.load(SCALERS_DIR / 'LR_scaler.joblib')
     data = scaler.transform(data)
     return data
 
 
 def predict_match(data):
     print("Importing models")
-    lr_file = 'F:/GithubCloning/Licenta/FinalModel/models/LR_model.joblib'
+    lr_file = MODELS_DIR / 'LR_model.joblib'
     lr_model = joblib.load(lr_file)
-    model1 = keras.models.load_model('F:/GithubCloning/Licenta/FinalModel/models/ann_validation.h5')
-    model2 = keras.models.load_model('F:/GithubCloning/Licenta/FinalModel/models/ann_tournament.h5')
-    meta_model = keras.models.load_model('F:/GithubCloning/Licenta/FinalModel/models/meta_model.h5')
+    model1 = keras.models.load_model(MODELS_DIR / 'ann_validation.h5')
+    model2 = keras.models.load_model(MODELS_DIR / 'ann_tournament.h5')
+    meta_model = keras.models.load_model(MODELS_DIR / 'meta_model.h5')
 
     data = pd.DataFrame(data)
     data_model_1 = data.drop(
@@ -176,7 +179,7 @@ def predict_match(data):
     print(f"Data2 : {data2.shape}")
     prediction1 = model1.predict(data1)
     prediction2 = model2.predict(data2)
-    prediction_lr = lr_model.predict(data_model_lr)
+    prediction_lr = lr_model.predict(data_model_lr.astype(float))
     prediction1 = prediction1.ravel() if len(prediction1.shape) > 1 else prediction1
     prediction2 = prediction2.ravel() if len(prediction2.shape) > 1 else prediction2
     prediction_lr = prediction_lr.ravel() if len(prediction_lr.shape) > 1 else prediction_lr
