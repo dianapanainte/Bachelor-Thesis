@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 import tensorflow as tf
 from sklearn.metrics import classification_report
-import OtherTries.ModelTestingWithStatistics as mts
+import experiments.ModelTestingWithStatistics as mts
 
 print(tf.__version__)
 print(keras.__version__)
