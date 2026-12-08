@@ -1,5 +1,5 @@
-Database/atp_tennis.csv
-Database/post_atp_tennis.csv
+data_preprocessing/atp_tennis.csv
+data_preprocessing/post_atp_tennis.csv
 Regresie_logistica_24_03_2024/*/*.csv
 OtherTries/*/*.csv
 GNN/*/*.csv
